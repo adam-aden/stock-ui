@@ -5,72 +5,64 @@ class Stock:
         self.name = name
         self.volue = volue
 
-    def add_item(self, name):
-            self.name = name
-            return self.name
-
-    def add_volue(self, volue):
-        self.volue = volue
-        return self.volue
-
     def __str__(self):
         return f"{self.name} volue is {self.volue}"
-
 
 class Inventory(Stock):
     def __init__(self):
         super().__init__()
         self.box = []
 
+    def add_stock(self, name, volue):
+        self.box.append((f"item {name}, volue is: {volue}"))
+
+    #def sale_off(self)
+
     def show(self):
-        return f"{self.name} volue is {self.volue}"
+        return "\n".join(self.box) if self.box else "No item"
 
     def save(self, filename):
         with open(filename, "w", encoding="utf-8")as f:
-            for items in self.items:
-                    f.write(items + "\n")
+            for item in self.box:
+                    f.write(item + "\n")
 
     def load(self, filename):
-        self.items = []
-        with open(filename, "r", encoding="utf-8") as f:
-            for line in f:
-                items = line.rstrip("\n")
-                indexvolue = items[1:]
-                items = Stock(items, indexvolue)
-                self.items.append(items)
+        self.box = []
+        try:
+            with open(filename, "r", encoding="utf-8") as f:
+                for line in f:
+                    self.box.append(line.rstrip("\n"))
+        except FileNotFoundError:
+            self.box = []
 
 stock = Inventory()
 
 while True:
-    print("1.add item 2.add volue 3.show 4.save 5.load 6.exit")
+    print("1.add item 2.show 3.save 4.load 5.exit")
     x = input("type: ")
 
     if x == "1":
         y = input("enter name (item)")
-        stock.add_item(y)
+        x = input("enter volue")
+        stock.add_stock(y, x)
         print()
 
     if x == "2":
-        y = input("enter volue")
-        stock.add_volue(y)
-        print()
-
-    if x == "3":
         print(stock.show())
         print()
 
-    if x == "4":
+    if x == "3":
         stock.save("stock.txt")
-        for items in self.items:
-            print(stock.show())
+        print(stock.show())
 
-    if x == "5":
+    if x == "4":
         try:
             stock.load("stock.txt")
             print(stock.show())
-        except FileNotFoundError:
-            stock.save("stock.txt")
 
-    if x == "6":
+        except FileNotFoundError:
+            print("file not found")
+
+    if x == "5":
         break
 
