@@ -1,9 +1,7 @@
 print("welcome to stock")
-import tkinter
-import json
-tk = tkinter
+import tkinter as tk
 root = tk.Tk()
-
+root.title("app")
 
 class Stock:
     def __init__(self, name=None, value=0):
@@ -64,43 +62,29 @@ class Inventory(Stock):
 
 stock = Inventory()
 
-while True:
-    print("1.add item 2.sale off 3.full stock 4.show 5.save 6.load 7.exit")
-    x = input("type: ")
 
-    if x == "1":
-        y = input("enter name (item)")
-        x = input("enter volue")
-        stock.add_stock(y, x)
-        print()
+sidebackground = tk.Frame(root, bg="#2B273D", width=360, height=700)
+sidebackground.place(x=10, y=19)
 
-    if x == "2":
-        y = input("enter name (item)")
-        x = input("enter how many you sale off")
-        print(stock.sale_off(y, x))
-        print()
+ui_add_item = tk.Button(root, text="add item", bg="#B3A9AD", width=46, height=3)
+ui_add_item.place(x=10, y=19)
 
-    if x == "3":
-        y = input("enter name(item)")
-        x = input("how many you want to add")
-        print(stock.full_up(y, x))
-        print()
+ui_sell_off = tk.Button(root, text="sale off", bg="#B3A9AD", width=46, height=3)
+ui_sell_off.place(x=10, y=75)
 
-    if x == "4":
-        print(stock.show())
-        print()
+ui_add_stock = tk.Button(root, text="add stock", bg="#B3A9AD", width=46, height=3)
+ui_add_stock.place(x=10, y=131)
 
-    if x == "5":
-        stock.save("stock.txt")
-        print(stock.show())
+ui_save = tk.Button(root, text="save", bg="#B3A9AD", width=46, height=3)
+ui_save.place(x=10, y=187)
 
-    if x == "6":
-        try:
-            stock.load("stock.txt")
-            print(stock.show())
+ui_load = tk.Button(root, text="load", bg="#B3A9AD", width=46, height=3)
+ui_load.place(x=10, y=243)
 
-        except FileNotFoundError:
-            print("file not found")
+ui_list_data = tk.Listbox(root, width=150, height=40)
+ui_list_data.place(x=440, y=15)
 
-    if x == "7":
-        break
+ui_exit = tk.Button(root, text="exit", bg="#B3A9AD", width=46, height=3)
+ui_exit.place(x=10, y=299)
+
+root.mainloop()
