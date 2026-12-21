@@ -104,29 +104,29 @@ def control(x):
 
 
 sidebackground = tk.Frame(root, bg="#2B273D", width=360, height=700)
-sidebackground.pack(padx=1, pady=1)
+sidebackground.pack(anchor="w", padx= 10, pady=5)
 
-ui_add_item = tk.Button(root, text="add item",
+ui_add_item = tk.Button(sidebackground, text="add item",
                         bg="#B3A9AD", width=46, height=3, command=lambda:control(1))
-ui_add_item.place(x=10, y=19)
+ui_add_item.pack(anchor="w", padx=10, pady=5)
 
-ui_sell_off = tk.Button(root, text="sale off", bg="#B3A9AD", width=46, height=3)
-ui_sell_off.place(x=10, y=75)
+ui_sell_off = tk.Button(sidebackground, text="sale off", bg="#B3A9AD", width=46, height=3)
+ui_sell_off.pack(anchor="w", padx=10, pady=5)
 
-ui_add_stock = tk.Button(root, text="add stock", bg="#B3A9AD", width=46, height=3)
-ui_add_stock.place(x=10, y=131)
+ui_add_stock = tk.Button(sidebackground, text="add stock", bg="#B3A9AD", width=46, height=3)
+ui_add_stock.pack(anchor="w", padx=10, pady=5)
 
-ui_save = tk.Button(root, text="save", bg="#B3A9AD", width=46, height=3)
-ui_save.place(x=10, y=187)
+ui_save = tk.Button(sidebackground, text="save", bg="#B3A9AD", width=46, height=3)
+ui_save.pack(anchor="w", padx=10, pady=5)
 
-ui_load = tk.Button(root, text="load", bg="#B3A9AD", width=46, height=3)
-ui_load.place(x=10, y=243)
+ui_load = tk.Button(sidebackground, text="load", bg="#B3A9AD", width=46, height=3)
+ui_load.pack(anchor="w", padx=10, pady=5)
 
 ui_list_data = tk.Listbox(root, width=150, height=40)
-ui_list_data.place(x=440, y=15)
+ui_list_data.pack(side="right", fill="both", expand=True, padx=10, pady=15)
 
-ui_exit = tk.Button(root, text="exit", bg="#B3A9AD", width=46, height=3)
-ui_exit.place(x=10, y=299)
+ui_exit = tk.Button(sidebackground, text="exit", bg="#B3A9AD", width=46, height=3)
+ui_exit.pack(anchor="w", padx=10, pady=5)
 
 
 
