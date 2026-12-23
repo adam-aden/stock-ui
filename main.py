@@ -62,14 +62,23 @@ class Inventory(Stock):
 
 stock = Inventory()
 
+isexit = False
+
 def control(x):
     while True:
         if x == "1":
-            y = input("enter name (item)")
+            global isexit
+            if isexit:
+                ui_add_item2.pack_forget()
+                ui_add_item2.config(text="add stock")
+                isexit = False
+            else:
+                ui_add_item2.pack(padx=10, pady=5)
+                ui_add_item2.config()
+                isexit = True
+                
+                
             
-            x = input("enter volue")
-            stock.add_stock(y, x)
-            print()
 
         if x == "2":
             y = input("enter name (item)")
@@ -106,8 +115,10 @@ def control(x):
 sidebackground = tk.Frame(root, bg="#2B273D", width=360, height=700)
 sidebackground.pack(anchor="w", padx= 10, pady=5)
 
+ui_add_item2 = tk.Frame(root, bg="#434533", width=200, height=630)
+
 ui_add_item = tk.Button(sidebackground, text="add item",
-                        bg="#B3A9AD", width=46, height=3, command=lambda:control(1))
+                        bg="#B3A9AD", width=46, height=3, command=lambda :control(1))
 ui_add_item.pack(anchor="w", padx=10, pady=5)
 
 ui_sell_off = tk.Button(sidebackground, text="sale off", bg="#B3A9AD", width=46, height=3)
